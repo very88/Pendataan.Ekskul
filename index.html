@@ -9,59 +9,61 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            /* Latar belakang cerah */
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.05);
+            /* Efek kaca untuk tema cerah */
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 1);
         }
+        /* Mengubah warna latar option agar putih */
         select option {
-            background-color: #1e293b; 
-            color: #ffffff;
+            background-color: #ffffff; 
+            color: #1f2937;
         }
     </style>
 </head>
-<!-- Perbaikan ada di baris ini: overflow-hidden diubah jadi overflow-x-hidden dan ditambahkan py-12 agar atas bawah ada jarak di HP -->
-<body class="flex flex-col items-center justify-center p-6 py-12 text-white relative overflow-x-hidden min-h-screen">
+<body class="flex flex-col items-center justify-center p-6 py-12 text-gray-800 relative overflow-x-hidden min-h-screen">
     
-    <!-- Dekorasi Background -->
-    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-[100px] opacity-30 pointer-events-none"></div>
-    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-[100px] opacity-30 pointer-events-none"></div>
+    <!-- Dekorasi Background (Disetel lebih lembut untuk tema cerah) -->
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-[100px] opacity-50 pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-[100px] opacity-50 pointer-events-none"></div>
 
     <!-- Wrapper Konten Utama -->
     <div class="w-full max-w-lg relative z-10 my-auto">
         
         <!-- Card Form -->
-        <div class="glass-card w-full rounded-3xl p-8 shadow-2xl">
+        <div class="glass-card w-full rounded-3xl p-8 shadow-xl">
             <div class="text-center mb-8">
                 <!-- Logo Sekolah -->
-                <img src="https://i.ibb.co.com/zTHpGJ3W/20260513-105333-0000.png" alt="Logo SMAN 1 Wongsorejo" style="width: 270px;" class="mx-auto mb-4 drop-shadow-lg object-contain">
+                <img src="https://i.ibb.co.com/zTHpGJ3W/20260513-105333-0000.png" alt="Logo SMAN 1 Wongsorejo" style="width: 270px;" class="mx-auto mb-4 drop-shadow-md object-contain">
                 
-                <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
+                <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
                     SMANJO EKSKUL
                 </h1>
-                <p class="text-gray-400 mt-2 text-sm font-medium">Pilih 1 Ekstrakurikuler Wajib</p>
+                <p class="text-gray-500 mt-2 text-sm font-medium">Pilih 1 Ekstrakurikuler Wajib</p>
             </div>
 
             <!-- Wadah untuk pesan peringatan jika sudah pernah mendaftar di perangkat ini -->
-            <div id="localWarning" class="hidden mb-6 p-4 rounded-xl bg-yellow-500/20 border border-yellow-500/50 text-yellow-300 text-center text-sm font-medium">
+            <div id="localWarning" class="hidden mb-6 p-4 rounded-xl bg-yellow-100 border border-yellow-200 text-yellow-700 text-center text-sm font-medium shadow-sm">
                 ⚠️ Sepertinya kamu sudah melakukan pendaftaran melalui perangkat ini.
             </div>
 
             <form id="ekskulForm" class="space-y-5">
                 <div>
-                    <label for="nama" class="block text-sm font-medium text-gray-300 mb-1">Nama Lengkap</label>
+                    <label for="nama" class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
                     <input type="text" id="nama" name="nama" required 
-                        class="w-full px-4 py-3 rounded-xl bg-gray-800/50 border border-gray-600 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/50 text-white transition-all outline-none placeholder-gray-500"
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-gray-800 transition-all outline-none placeholder-gray-400 shadow-sm"
                         placeholder="Contoh: Budi Santoso">
                 </div>
 
                 <div>
-                    <label for="kelas" class="block text-sm font-medium text-gray-300 mb-1">Kelas</label>
+                    <label for="kelas" class="block text-sm font-semibold text-gray-700 mb-1">Kelas</label>
                     <select id="kelas" name="kelas" required
-                        class="w-full px-4 py-3 rounded-xl bg-gray-800/50 border border-gray-600 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/50 text-white transition-all outline-none appearance-none">
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-gray-800 transition-all outline-none appearance-none shadow-sm">
                         <option value="" disabled selected>Pilih Kelas</option>
                         <option value="X.1">X.1</option>
                         <option value="X.2">X.2</option>
@@ -79,9 +81,9 @@
                 </div>
 
                 <div>
-                    <label for="ekskul" class="block text-sm font-medium text-gray-300 mb-1">Pilihan Ekstrakurikuler</label>
+                    <label for="ekskul" class="block text-sm font-semibold text-gray-700 mb-1">Pilihan Ekstrakurikuler</label>
                     <select id="ekskul" name="ekskul" required
-                        class="w-full px-4 py-3 rounded-xl bg-gray-800/50 border border-gray-600 focus:border-purple-400 focus:ring-2 focus:ring-purple-400/50 text-white transition-all outline-none appearance-none">
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-gray-800 transition-all outline-none appearance-none shadow-sm">
                         <option value="" disabled selected>Pilih 1 Ekstra Wajib</option>
                         <option value="Pramuka">Pramuka</option>
                         <option value="PMR">PMR</option>
@@ -98,16 +100,16 @@
                 </div>
 
                 <button type="submit" id="submitBtn" 
-                    class="w-full py-4 mt-2 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 font-bold text-white shadow-lg transform hover:-translate-y-1 transition-all duration-200">
+                    class="w-full py-4 mt-2 rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 font-bold text-white shadow-lg shadow-blue-500/30 transform hover:-translate-y-1 transition-all duration-200">
                     Kirim Data
                 </button>
             </form>
 
-            <div id="alertMessage" class="hidden mt-6 p-4 rounded-xl border text-center font-medium text-sm"></div>
+            <div id="alertMessage" class="hidden mt-6 p-4 rounded-xl border text-center font-medium text-sm shadow-sm"></div>
         </div>
 
         <!-- Copyright -->
-        <div class="mt-8 text-center text-sm text-gray-400/80 font-medium">
+        <div class="mt-8 text-center text-sm text-gray-500 font-medium">
             &copy; 2026 SMAN 1 Wongsorejo.<br class="sm:hidden"> All rights reserved.
         </div>
 
@@ -144,10 +146,11 @@
             fetch(scriptURL, { method: 'POST', body: new FormData(form)})
                 .then(response => response.json())
                 .then(data => {
-                    alertMessage.classList.remove('hidden', 'bg-red-500/20', 'border-red-500/50', 'text-red-300', 'bg-green-500/20', 'border-green-500/50', 'text-green-300');
+                    // Reset class alert
+                    alertMessage.classList.remove('hidden', 'bg-red-100', 'border-red-200', 'text-red-700', 'bg-green-100', 'border-green-200', 'text-green-700');
                     
                     if(data.result === 'duplicate') {
-                        alertMessage.classList.add('bg-red-500/20', 'border-red-500/50', 'text-red-300');
+                        alertMessage.classList.add('bg-red-100', 'border-red-200', 'text-red-700');
                         alertMessage.innerHTML = `❌ Gagal: ${data.message}`;
                         submitBtn.disabled = false;
                         submitBtn.innerHTML = originalBtnText;
@@ -155,7 +158,7 @@
                         localStorage.setItem('smanjoEkskulRegistered', 'true');
                         form.reset();
                         form.classList.add('hidden');
-                        alertMessage.classList.add('bg-green-500/20', 'border-green-500/50', 'text-green-300');
+                        alertMessage.classList.add('bg-green-100', 'border-green-200', 'text-green-700');
                         alertMessage.innerHTML = '🎉 Mantap! Datamu berhasil terkirim.';
                     } else {
                         throw new Error(data.error || 'Server error');
@@ -163,8 +166,8 @@
                 })
                 .catch(error => {
                     console.error('Error!', error);
-                    alertMessage.classList.remove('hidden', 'bg-green-500/20', 'border-green-500/50', 'text-green-300');
-                    alertMessage.classList.add('bg-red-500/20', 'border-red-500/50', 'text-red-300');
+                    alertMessage.classList.remove('hidden', 'bg-green-100', 'border-green-200', 'text-green-700');
+                    alertMessage.classList.add('bg-red-100', 'border-red-200', 'text-red-700');
                     alertMessage.innerHTML = 'Koneksi bermasalah. Pastikan URL Apps Script sudah benar dan ulangi lagi.';
                     
                     submitBtn.disabled = false;
