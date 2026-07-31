@@ -9,17 +9,14 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            /* Latar belakang cerah */
             background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
         }
         .glass-card {
-            /* Efek kaca untuk tema cerah */
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 1);
         }
-        /* Mengubah warna latar option agar putih */
         select option {
             background-color: #ffffff; 
             color: #1f2937;
@@ -28,26 +25,20 @@
 </head>
 <body class="flex flex-col items-center justify-center p-6 py-12 text-gray-800 relative overflow-x-hidden min-h-screen">
     
-    <!-- Dekorasi Background (Disetel lebih lembut untuk tema cerah) -->
+    <!-- Dekorasi Background -->
     <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-[100px] opacity-50 pointer-events-none"></div>
     <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-[100px] opacity-50 pointer-events-none"></div>
 
-    <!-- Wrapper Konten Utama -->
     <div class="w-full max-w-lg relative z-10 my-auto">
-        
-        <!-- Card Form -->
         <div class="glass-card w-full rounded-3xl p-8 shadow-xl">
             <div class="text-center mb-8">
-                <!-- Logo Sekolah -->
                 <img src="https://i.ibb.co.com/zTHpGJ3W/20260513-105333-0000.png" alt="Logo SMAN 1 Wongsorejo" style="width: 270px;" class="mx-auto mb-4 drop-shadow-md object-contain">
-                
                 <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
                     SMANJO EKSKUL
                 </h1>
-                <p class="text-gray-500 mt-2 text-sm font-medium">Pilih 1 Ekstrakurikuler Wajib</p>
+                <p class="text-gray-500 mt-2 text-sm font-medium">Boleh pilih 1 atau maksimal 2 Ekstrakurikuler</p>
             </div>
 
-            <!-- Wadah untuk pesan peringatan jika sudah pernah mendaftar di perangkat ini -->
             <div id="localWarning" class="hidden mb-6 p-4 rounded-xl bg-yellow-100 border border-yellow-200 text-yellow-700 text-center text-sm font-medium shadow-sm">
                 ⚠️ Sepertinya kamu sudah melakukan pendaftaran melalui perangkat ini.
             </div>
@@ -81,10 +72,30 @@
                 </div>
 
                 <div>
-                    <label for="ekskul" class="block text-sm font-semibold text-gray-700 mb-1">Pilihan Ekstrakurikuler</label>
-                    <select id="ekskul" name="ekskul" required
+                    <label for="ekskul1" class="block text-sm font-semibold text-gray-700 mb-1">Pilihan Ekstrakurikuler 1 (Wajib)</label>
+                    <select id="ekskul1" name="ekskul1" required
                         class="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-gray-800 transition-all outline-none appearance-none shadow-sm">
-                        <option value="" disabled selected>Pilih 1 Ekstra Wajib</option>
+                        <option value="" disabled selected>Pilih Ekstra Pertama</option>
+                        <option value="Pramuka">Pramuka</option>
+                        <option value="PMR">PMR</option>
+                        <option value="Tari">Tari Daerah dan Modern</option>
+                        <option value="Bola Voli">Bola Voli</option>
+                        <option value="Futsal">Sepak Bola / Futsal</option>
+                        <option value="Bela Diri">Bela Diri</option>
+                        <option value="Seni Musik">Seni Musik</option>
+                        <option value="WisTv">WisTv</option>
+                        <option value="PAPI">PAPI</option>
+                        <option value="Paskibraka">Paskibraka</option>
+                        <option value="KIR">KIR</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="ekskul2" class="block text-sm font-semibold text-gray-700 mb-1">Pilihan Ekstrakurikuler 2 (Opsional)</label>
+                    <!-- Atribut 'required' dihapus, dan opsi default dirubah agar bisa dipilih sebagai kosong -->
+                    <select id="ekskul2" name="ekskul2"
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-gray-800 transition-all outline-none appearance-none shadow-sm">
+                        <option value="" selected>-- Tidak memilih ekstra kedua --</option>
                         <option value="Pramuka">Pramuka</option>
                         <option value="PMR">PMR</option>
                         <option value="Tari">Tari Daerah dan Modern</option>
@@ -108,11 +119,9 @@
             <div id="alertMessage" class="hidden mt-6 p-4 rounded-xl border text-center font-medium text-sm shadow-sm"></div>
         </div>
 
-        <!-- Copyright -->
         <div class="mt-8 text-center text-sm text-gray-500 font-medium">
             &copy; 2026 SMAN 1 Wongsorejo.<br class="sm:hidden"> All rights reserved.
         </div>
-
     </div>
 
     <script>
@@ -132,6 +141,17 @@
         form.addEventListener('submit', e => {
             e.preventDefault();
             
+            const ekskul1 = document.getElementById('ekskul1').value;
+            const ekskul2 = document.getElementById('ekskul2').value;
+
+            // Validasi: Jika ekstra 2 diisi, pastikan tidak sama dengan ekstra 1
+            if (ekskul2 !== "" && ekskul1 === ekskul2) {
+                alertMessage.classList.remove('hidden', 'bg-green-100', 'border-green-200', 'text-green-700', 'bg-red-100', 'border-red-200', 'text-red-700');
+                alertMessage.classList.add('bg-red-100', 'border-red-200', 'text-red-700');
+                alertMessage.innerHTML = '❌ Gagal: Pilihan Ekstra 1 dan Ekstra 2 tidak boleh sama!';
+                return; 
+            }
+
             const originalBtnText = submitBtn.innerHTML;
             submitBtn.disabled = true;
             submitBtn.innerHTML = `
@@ -146,7 +166,6 @@
             fetch(scriptURL, { method: 'POST', body: new FormData(form)})
                 .then(response => response.json())
                 .then(data => {
-                    // Reset class alert
                     alertMessage.classList.remove('hidden', 'bg-red-100', 'border-red-200', 'text-red-700', 'bg-green-100', 'border-green-200', 'text-green-700');
                     
                     if(data.result === 'duplicate') {
@@ -159,7 +178,7 @@
                         form.reset();
                         form.classList.add('hidden');
                         alertMessage.classList.add('bg-green-100', 'border-green-200', 'text-green-700');
-                        alertMessage.innerHTML = '🎉 Mantap! Datamu berhasil terkirim.';
+                        alertMessage.innerHTML = '🎉 Mantap! Pilihan ekstrakurikulermu berhasil disimpan.';
                     } else {
                         throw new Error(data.error || 'Server error');
                     }
