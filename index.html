@@ -131,12 +131,7 @@
         const form = document.getElementById('ekskulForm');
         const submitBtn = document.getElementById('submitBtn');
         const alertMessage = document.getElementById('alertMessage');
-        const localWarning = document.getElementById('localWarning');
-
-        if (localStorage.getItem('smanjoEkskulRegistered') === 'true') {
-            form.classList.add('hidden');
-            localWarning.classList.remove('hidden');
-        }
+        // Fitur peringatan LocalStorage sudah dinonaktifkan di sini
 
         form.addEventListener('submit', e => {
             e.preventDefault();
@@ -174,11 +169,12 @@
                         submitBtn.disabled = false;
                         submitBtn.innerHTML = originalBtnText;
                     } else if(data.result === 'success') {
-                        localStorage.setItem('smanjoEkskulRegistered', 'true');
+                        // Penyimpanan LocalStorage dinonaktifkan
                         form.reset();
-                        form.classList.add('hidden');
                         alertMessage.classList.add('bg-green-100', 'border-green-200', 'text-green-700');
                         alertMessage.innerHTML = '🎉 Mantap! Pilihan ekstrakurikulermu berhasil disimpan.';
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnText;
                     } else {
                         throw new Error(data.error || 'Server error');
                     }
